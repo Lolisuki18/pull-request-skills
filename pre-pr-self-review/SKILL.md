@@ -18,7 +18,7 @@ The output is a list for the author to act on, not comments to post.
 Start each reply with `[Self-review X/7: <Step>]`; inside a calling workflow, keep that workflow's label instead.
 
 1. **Gather.**
-   - The change: `git status`, `git diff <base>...HEAD` and uncommitted changes, `git log <base>..HEAD --oneline`. Find the base from the upstream branch or ask.
+   - The change: `git status`, `git diff <base>...HEAD` and uncommitted changes, `git log <base>..HEAD --oneline`. Find the base from the upstream branch or ask. If the diff is empty (0 changed lines) and the working tree is clean, stop and report "nothing to review".
    - The requirements: the brief, ticket, acceptance table or spec the user names, or a link in the branch name, commits or a PR template. If there is none and you can't tell what the change is meant to do, ask one short question, or derive the intent from commit messages and say you did.
    - How the project verifies itself: the test, lint, type-check and build commands (`package.json`, `Makefile`, CI config).
 2. **List the requirements.** Break the brief into numbered, checkable items: every behaviour, rule, error message, exact copy string, state change, acceptance case and "do not change" instruction. Number them (R1, R2…) so findings can refer to them. When the brief has no numbered items, number them yourself, mark `[Needs input: confirm numbering]` once in the report, and do not stop. Write placeholders in the reply's language (`[Cần bổ sung: ...]` for a Vietnamese reply).

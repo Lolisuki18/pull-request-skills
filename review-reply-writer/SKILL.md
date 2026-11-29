@@ -16,7 +16,7 @@ The reviewer's question on every comment is "what did you do about this?". A goo
 Start replies with `[Review Reply X/5: <Step>]` (above the paste-ready drafts when showing status/steps; inside a calling workflow, keep that workflow's label instead).
 
 1. **Gather the comments and the current state.**
-   - Comments: pasted text, or for a GitHub PR `gh pr view <n> --comments` and `gh api repos/{owner}/{repo}/pulls/{n}/comments` (inline comments carry the file, line and id). Read the review summary too; it often holds the verdict and the one or two things that matter most.
+   - Comments: pasted text, or for a GitHub PR `gh pr view <n> --comments` and `gh api repos/{owner}/{repo}/pulls/{n}/comments` (inline comments carry the file, line and id). Read the review summary too; it often holds the verdict and the one or two things that matter most. If the PR has 0 comments or no comments/PR can be found, stop and say so.
    - Current code: the diff and any commits since the review. You can't say "fixed" about code you haven't seen.
    - **If the user gives a commit sha or says they already fixed something, read that commit** (`git show <sha>`, or the diff they paste). That is where the details come from: which function, what the new code is, which test was added. Describe the change from the commit, not from memory or from the reviewer's suggestion.
 2. **Classify each comment** by what the reviewer asked for. Their label helps (`blocking:`, `nit:`, `question:`, `suggestion:`); if there's none, judge from the wording and the stakes.
