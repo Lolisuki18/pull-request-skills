@@ -13,7 +13,7 @@ Turn a red check into one clear answer: what failed first, why, and what to do. 
 
 Start each reply with `[CI X/6: <Step>]`; inside a calling workflow, keep that workflow's label instead.
 
-1. **Get the real log.** Prefer evidence over memory: `gh pr checks`, `gh run list`, `gh run view <id> --log-failed` when the GitHub CLI is available; otherwise ask the user to paste the failing step's log. Never guess from the job name alone.
+1. **Get the real log.** Prefer evidence over memory: `gh pr checks`, `gh run list`, `gh run view <id> --log-failed` when the GitHub CLI is available; otherwise ask the user to paste the failing step's log. Never guess from the job name alone. If all CI checks are green (no failing runs/jobs), report that CI is green with nothing to triage and stop.
 2. **Find the first failure.** Read from the failing step upward to the first error, not the final "exit code 1". List every distinct failing test or step, not only the first. Treat a later failure as noise only when it shares the first failure's cause (same exception or stack frame); otherwise classify it separately, so a real regression is not hidden behind a flake. Note the step, command, exit code and the exact error text.
 3. **Classify**, using the evidence:
 
