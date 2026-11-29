@@ -62,6 +62,14 @@ Start each reply with `[Comments X/6: <Step>]`; inside a calling workflow, keep 
  */
 ```
 
+```py
+def cards_due_today(cards: list[Card], now: date) -> list[Card]:
+    """Return cards due for review today, weakest first; excludes leech cards.
+
+    Raises ValueError if `now` is earlier than any card's `last_studied`.
+    """
+```
+
 Describe behaviour, notable failure modes and side effects. Skip `@param` lines that just repeat the parameter name.
 
 ## Before / after
