@@ -13,7 +13,7 @@ Make a big change reviewable: a few small PRs that each do one thing, build on t
 
 Start each reply with `[PR Split X/7: <Step>]`; inside a calling workflow, keep that workflow's label instead.
 
-1. **Measure.** Branch and base: `git diff --stat <base>...<branch>` (default `<branch>` = `HEAD`), `git log <base>..<branch> --oneline`, and `git status` for uncommitted work. Count files, lines and distinct areas. If the change is under roughly 400 changed lines and about one purpose, say it does not need splitting.
+1. **Measure.** Branch and base: `git diff --stat <base>...<branch>` (default `<branch>` = `HEAD`), `git log <base>..<branch> --oneline`, and `git status` for uncommitted work (fall back to `git diff --stat` / `git diff --cached --stat` when changes are not yet committed). Count files, lines and distinct areas. If the change is under roughly 400 changed lines and about one purpose, say it does not need splitting.
 2. **Group by purpose.** Read the diff and sort every hunk into groups:
    - mechanical changes (renames, formatting, moves, dependency bumps, generated files)
    - refactors that prepare the feature
