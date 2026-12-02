@@ -32,6 +32,8 @@ Start replies with `[Review Reply X/5: <Step>]` (above the paste-ready drafts wh
    - **Keep as is** (with a reason)
    - **Defer** to a follow-up (with a ticket or a promise you can keep)
    - **Ask** for clarification
+
+   If an accepted comment has no commit yet, offer to make the fix now (then reply **Fixed.** from the real change), or draft **Not fixed yet** with `[commit]`. A fix in a stacked PR forces rebasing the later PRs: warn the user in the note.
 4. **Write one reply per comment**, plus an optional short summary for the review round (see below).
 5. **Self-check**, then hand over the drafts, each tagged with the comment it answers (`file:line` or a short quote), ready to paste. Put the replies first. Add a short note for the user afterwards, **at most about four lines**, listing only what they must act on: placeholders to fill, promises they'd be making, and anything where the reviewer's claim and the code disagree.
 
