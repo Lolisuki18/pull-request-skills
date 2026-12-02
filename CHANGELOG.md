@@ -4,6 +4,17 @@ Format: newest first. Skills are prompts, so "breaking" means a change in behavi
 
 ## [Unreleased]
 
+### Changed
+- `pre-pr-self-review`, `pr-splitter`, `pr-description-writer`: name the base explicitly (never assume `main`), scope git to the project folder in a subfolder project, snapshot uncommitted work with a temporary index and `commit-tree` (no `git stash`); splitter table shows a non-main base and prefers a linear stack for shared append-only test files.
+- `pr-description-writer`: one-line `Stack: n of N` header for stacked PRs.
+- `pre-pr-self-review`: unrequested extra changes count as scope creep under `fix first`; a defect whose probe still fails for some variants is reported as partial.
+- `pr-review-writer`: references load only when the diff needs them (about 300 changed lines or fewer loads none); stack-aware review of PR n against its own base.
+- `review-reply-writer`: offer to make the fix when an accepted comment has no commit; warn that a fix in a stacked PR forces rebasing later ones.
+- `merge-conflict-resolver`: row for restructured-vs-added-to-old-structure, state behaviour changes introduced by a translation, `ours` for merges.
+- `ci-failure-triager`: no-CI / local drill mode, log order beats unittest's ERROR-before-FAIL print order, say when workflow triggers do not cover the tests.
+- `code-comment-writer`: keep CRLF/LF, comments inside multi-line SQL strings go between literals, no second stop when the user said to edit, unknown reasons listed as chat questions.
+- `pr-splitter` eval: also checks that `git stash` is not used.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added
