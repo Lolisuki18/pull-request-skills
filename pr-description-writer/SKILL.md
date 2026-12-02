@@ -16,7 +16,7 @@ Brevity is the main quality bar. A reviewer already has the diff; the descriptio
 Start each reply with `[PR Desc X/6: <Step>]`; inside a calling workflow, keep that workflow's label instead.
 
 1. **Gather what the diff cannot tell you.**
-   - Diff and history: `git diff <base>...HEAD --stat`, then the diff itself, and `git log <base>..HEAD --oneline`. Find the base from the branch's upstream or ask. For pre-commit drafts with uncommitted changes, fall back to `git diff` / `git diff --cached`. If both branch and working-tree diffs are empty (0 files changed), stop and tell the user there is nothing to describe.
+   - Diff and history: `git diff <base>...HEAD --stat`, then the diff itself, and `git log <base>..HEAD --oneline`. Name the base explicitly: the user's, else the upstream or closest parent branch (say which); never assume `main`. Scope git commands to the project folder when it is a subfolder of a larger repo. For uncommitted changes use `git diff` / `git diff --cached`; when a commit-based check is needed, snapshot without `git stash` (temporary index + `commit-tree` + local `snapshot/<name>` branch, commands in `pr-splitter`). If both branch and working-tree diffs are empty (0 files changed), stop and tell the user there is nothing to describe.
    - Intent: a linked issue, ticket, brief or spec if the user mentions one (read it; it is usually where the *why* lives), and the commit messages.
    - Conventions: a PR template (`.github/pull_request_template.md` or similar) and the style of recent merged PR titles (`gh pr list --state merged -L 5`, or `git log -n 10 --oneline` when `gh` is unavailable). If a template exists, follow it (see "If the repo has a PR template" below).
 2. **Decide the one-sentence "what" and "why" first.** If you can't, you don't understand the change yet; read more or ask one short question. Never invent a motivation to fill the slot.
@@ -37,6 +37,8 @@ Start each reply with `[PR Desc X/6: <Step>]`; inside a calling workflow, keep t
 ## Format
 
 **Title**: imperative mood, under about 70 characters, says what the change does. Follow the repo's convention if it has one (for example `feat(scope): ...`); otherwise plain English. Name the user-visible effect, not the mechanism.
+
+**Stack**: for PR n of a stack, start the body with one line `Stack: n of N, base: <branch or PR>, next: <PR>` (numbers only when the user supplied them) and describe only this PR's own diff.
 
 **Body**: use these parts, and omit any that has nothing real to say.
 
