@@ -8,6 +8,7 @@ Format: newest first. Skills are prompts, so "breaking" means a change in behavi
 - `pre-pr-self-review`, `pr-splitter`, `pr-description-writer`: name the base explicitly (never assume `main`), scope git to the project folder in a subfolder project, snapshot uncommitted work with a temporary index and `commit-tree` (no `git stash`); splitter table shows a non-main base and prefers a linear stack for shared append-only test files.
 - `pr-description-writer`: one-line `Stack: n of N` header for stacked PRs.
 - `pre-pr-self-review`: unrequested extra changes count as scope creep under `fix first`; a defect whose probe still fails for some variants is reported as partial.
+- `pr-review-writer`: no separate Summary section by default, only a one-line verdict (with counts by weight, what was checked and what was not run) plus labelled comments; numbered single-comment form for pasting; avoid `#N` and `@name` in text (GitHub autolinks); praise only when specific; PR-description rules (unfilled template is a nit, a count that does not match the diff is a question, list deliberately unchanged items).
 - `pr-review-writer`: references load only when the diff needs them (about 300 changed lines or fewer loads none); stack-aware review of PR n against its own base.
 - `review-reply-writer`: offer to make the fix when an accepted comment has no commit; warn that a fix in a stacked PR forces rebasing later ones.
 - `merge-conflict-resolver`: row for restructured-vs-added-to-old-structure, state behaviour changes introduced by a translation, `ours` for merges.

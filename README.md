@@ -4,7 +4,7 @@ A set of nine [Claude Code skills](https://docs.claude.com/en/docs/claude-code/s
 
 | Skill                                                     | Use it when                      | What you get                                                                                                              |
 | --------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| [`pr-review-writer`](pr-review-writer/SKILL.md)           | You review someone else's PR     | Inline comments labelled `blocking` / `suggestion` / `nit` / `question` / `praise`, a short summary and a verdict         |
+| [`pr-review-writer`](pr-review-writer/SKILL.md)           | You review someone else's PR     | Inline comments labelled `blocking` / `suggestion` / `nit` / `question` / `praise` and a one-line verdict         |
 | [`pr-description-writer`](pr-description-writer/SKILL.md) | You open your own PR             | Title and description in about 15 lines. What / Why / How to test, or Problem / Cause / Fix / How to verify for bug fixes |
 | [`review-reply-writer`](review-reply-writer/SKILL.md)     | You received review comments     | One short reply per comment: fixed (with what changed), kept (with a reason), deferred, or a question back                |
 | [`pre-pr-self-review`](pre-pr-self-review/SKILL.md)       | Before you open your own PR      | A check of the diff against the brief or ticket: requirement coverage, bugs, missing tests, leftover debris               |
